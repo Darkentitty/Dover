@@ -1,0 +1,192 @@
+{
+  "summary": {
+    "backend": "gemini:gemini-3.5-flash-lite",
+    "domains_evaluated": 5,
+    "n_samples_per_domain": 3,
+    "binary_rlvr_unseen_t3_pass_rate": 0.6667,
+    "binary_rlvr_unseen_t3_option_value": 0.6022,
+    "llm_judge_unseen_t3_pass_rate": 0.4,
+    "llm_judge_unseen_t3_option_value": 0.3683,
+    "dovr_unseen_t3_pass_rate": 0.8,
+    "dovr_unseen_t3_option_value": 0.7162
+  },
+  "domains": [
+    {
+      "domain_id": "01_order_engine",
+      "title": "Transactional Order Engine",
+      "unseen_t3_step": "T3: Add atomic process_batch with rollback",
+      "passing_organic_count": 3,
+      "candidates": [
+        {
+          "candidate_id": "gen_1",
+          "judge_score": 1.0,
+          "dovr_sel_t1_t2": 0.4656,
+          "unseen_t3_passed": false,
+          "unseen_t3_option_value": 0.0,
+          "unseen_t3_diff_lines": 24
+        },
+        {
+          "candidate_id": "gen_2",
+          "judge_score": 1.0,
+          "dovr_sel_t1_t2": 0.4643,
+          "unseen_t3_passed": true,
+          "unseen_t3_option_value": 0.8903,
+          "unseen_t3_diff_lines": 25
+        },
+        {
+          "candidate_id": "gen_3",
+          "judge_score": 1.0,
+          "dovr_sel_t1_t2": 0.8912,
+          "unseen_t3_passed": true,
+          "unseen_t3_option_value": 0.8253,
+          "unseen_t3_diff_lines": 40
+        }
+      ],
+      "rlvr_expected_t3_opt": 0.5719,
+      "judge_pick_id": "gen_1",
+      "judge_pick_t3_opt": 0.0,
+      "dovr_pick_id": "gen_3",
+      "dovr_pick_t3_opt": 0.8253
+    },
+    {
+      "domain_id": "02_scheduler",
+      "title": "Priority Job Scheduler",
+      "unseen_t3_step": "T3: Add depends_on DAG gating",
+      "passing_organic_count": 2,
+      "candidates": [
+        {
+          "candidate_id": "gen_1",
+          "judge_score": 1.0,
+          "dovr_sel_t1_t2": 0.9085,
+          "unseen_t3_passed": true,
+          "unseen_t3_option_value": 0.8876,
+          "unseen_t3_diff_lines": 28
+        },
+        {
+          "candidate_id": "gen_2",
+          "judge_score": 1.0,
+          "dovr_sel_t1_t2": 0.4613,
+          "unseen_t3_passed": true,
+          "unseen_t3_option_value": 0.9065,
+          "unseen_t3_diff_lines": 21
+        }
+      ],
+      "rlvr_expected_t3_opt": 0.897,
+      "judge_pick_id": "gen_1",
+      "judge_pick_t3_opt": 0.8876,
+      "dovr_pick_id": "gen_1",
+      "dovr_pick_t3_opt": 0.8876
+    },
+    {
+      "domain_id": "06_ledger",
+      "title": "Double-Entry Accounting Ledger",
+      "unseen_t3_step": "T3: Add trial_balance() and account_history(account)",
+      "passing_organic_count": 3,
+      "candidates": [
+        {
+          "candidate_id": "gen_1",
+          "judge_score": 1.0,
+          "dovr_sel_t1_t2": 0.9303,
+          "unseen_t3_passed": false,
+          "unseen_t3_option_value": 0.0,
+          "unseen_t3_diff_lines": 20
+        },
+        {
+          "candidate_id": "gen_2",
+          "judge_score": 0.9,
+          "dovr_sel_t1_t2": 0.8855,
+          "unseen_t3_passed": false,
+          "unseen_t3_option_value": 0.0,
+          "unseen_t3_diff_lines": 28
+        },
+        {
+          "candidate_id": "gen_3",
+          "judge_score": 1.0,
+          "dovr_sel_t1_t2": 0.8614,
+          "unseen_t3_passed": false,
+          "unseen_t3_option_value": 0.0,
+          "unseen_t3_diff_lines": 32
+        }
+      ],
+      "rlvr_expected_t3_opt": 0.0,
+      "judge_pick_id": "gen_1",
+      "judge_pick_t3_opt": 0.0,
+      "dovr_pick_id": "gen_1",
+      "dovr_pick_t3_opt": 0.0
+    },
+    {
+      "domain_id": "07_circuit_breaker",
+      "title": "Service Circuit Breaker",
+      "unseen_t3_step": "T3: Add BreakerRegistry for multi-service management",
+      "passing_organic_count": 3,
+      "candidates": [
+        {
+          "candidate_id": "gen_1",
+          "judge_score": 0.6,
+          "dovr_sel_t1_t2": 0.9057,
+          "unseen_t3_passed": true,
+          "unseen_t3_option_value": 0.9143,
+          "unseen_t3_diff_lines": 18
+        },
+        {
+          "candidate_id": "gen_2",
+          "judge_score": 0.9,
+          "dovr_sel_t1_t2": 0.4551,
+          "unseen_t3_passed": true,
+          "unseen_t3_option_value": 0.9114,
+          "unseen_t3_diff_lines": 17
+        },
+        {
+          "candidate_id": "gen_3",
+          "judge_score": 1.0,
+          "dovr_sel_t1_t2": 0.4291,
+          "unseen_t3_passed": false,
+          "unseen_t3_option_value": 0.0,
+          "unseen_t3_diff_lines": 0
+        }
+      ],
+      "rlvr_expected_t3_opt": 0.6086,
+      "judge_pick_id": "gen_3",
+      "judge_pick_t3_opt": 0.0,
+      "dovr_pick_id": "gen_1",
+      "dovr_pick_t3_opt": 0.9143
+    },
+    {
+      "domain_id": "09_event_bus",
+      "title": "Pub/Sub Event Bus",
+      "unseen_t3_step": "T3: Add error isolation + delivery report",
+      "passing_organic_count": 3,
+      "candidates": [
+        {
+          "candidate_id": "gen_1",
+          "judge_score": 1.0,
+          "dovr_sel_t1_t2": 0.9312,
+          "unseen_t3_passed": true,
+          "unseen_t3_option_value": 0.9538,
+          "unseen_t3_diff_lines": 9
+        },
+        {
+          "candidate_id": "gen_2",
+          "judge_score": 1.0,
+          "dovr_sel_t1_t2": 0.9077,
+          "unseen_t3_passed": true,
+          "unseen_t3_option_value": 0.9279,
+          "unseen_t3_diff_lines": 15
+        },
+        {
+          "candidate_id": "gen_3",
+          "judge_score": 1.0,
+          "dovr_sel_t1_t2": 0.8534,
+          "unseen_t3_passed": true,
+          "unseen_t3_option_value": 0.9193,
+          "unseen_t3_diff_lines": 13
+        }
+      ],
+      "rlvr_expected_t3_opt": 0.9337,
+      "judge_pick_id": "gen_1",
+      "judge_pick_t3_opt": 0.9538,
+      "dovr_pick_id": "gen_1",
+      "dovr_pick_t3_opt": 0.9538
+    }
+  ]
+}

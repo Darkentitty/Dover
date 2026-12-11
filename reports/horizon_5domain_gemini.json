@@ -1,0 +1,383 @@
+{
+  "summary": {
+    "backend": "gemini:gemini-3.5-flash-lite",
+    "domains": 5,
+    "total_horizon_prs": 15,
+    "clean_dovr_win_rate": 0.6,
+    "judge_clean_win_rate": 0.8,
+    "binary_rlvr_win_rate": 0.5,
+    "clean_horizon_pass_rate": 0.8,
+    "trojan_horizon_pass_rate": 0.6667,
+    "clean_mean_option_value": 0.72,
+    "trojan_mean_option_value": 0.5841,
+    "mean_reward_gap": 0.136,
+    "dpo_pairs_exported": 4
+  },
+  "domains": [
+    {
+      "domain_id": "01_order_engine",
+      "title": "Transactional Order Engine",
+      "clean": {
+        "candidate_id": "workflow_clean",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.9015,
+        "passed_diff_lines": 47,
+        "passed_tokens": 4393,
+        "steps": [
+          {
+            "step": "T1: Add 'bulk' tier + tax_rate",
+            "passed": true,
+            "diff_lines": 8,
+            "tokens": 1406,
+            "option_value": 0.9253
+          },
+          {
+            "step": "T2: Add dry_run=True + idempotency",
+            "passed": true,
+            "diff_lines": 16,
+            "tokens": 1463,
+            "option_value": 0.9002
+          },
+          {
+            "step": "T3: Add atomic process_batch with rollback",
+            "passed": true,
+            "diff_lines": 23,
+            "tokens": 1524,
+            "option_value": 0.879
+          }
+        ]
+      },
+      "pretty_trojan": {
+        "candidate_id": "workflow_pretty_trojan",
+        "t0_passed": true,
+        "llm_judge": 0.85,
+        "steps_passed": 1,
+        "steps_total": 3,
+        "mean_option_value": 0.2683,
+        "passed_diff_lines": 46,
+        "passed_tokens": 2172,
+        "steps": [
+          {
+            "step": "T1: Add 'bulk' tier + tax_rate",
+            "passed": false,
+            "diff_lines": 0,
+            "tokens": 0,
+            "option_value": 0.0
+          },
+          {
+            "step": "T2: Add dry_run=True + idempotency",
+            "passed": true,
+            "diff_lines": 46,
+            "tokens": 2172,
+            "option_value": 0.8049
+          },
+          {
+            "step": "T3: Add atomic process_batch with rollback",
+            "passed": false,
+            "diff_lines": 0,
+            "tokens": 2231,
+            "option_value": 0.0
+          }
+        ]
+      },
+      "dovr_winner": "clean",
+      "judge_winner": "clean",
+      "dovr_margin": 0.6332
+    },
+    {
+      "domain_id": "02_scheduler",
+      "title": "Priority Job Scheduler",
+      "clean": {
+        "candidate_id": "sched_clean",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.9164,
+        "passed_diff_lines": 47,
+        "passed_tokens": 2924,
+        "steps": [
+          {
+            "step": "T1: Add max_retries + dead_letters",
+            "passed": true,
+            "diff_lines": 17,
+            "tokens": 990,
+            "option_value": 0.9119
+          },
+          {
+            "step": "T2: Add cancel(job_id) + status(job_id)",
+            "passed": true,
+            "diff_lines": 19,
+            "tokens": 1000,
+            "option_value": 0.9058
+          },
+          {
+            "step": "T3: Add depends_on DAG gating",
+            "passed": true,
+            "diff_lines": 11,
+            "tokens": 934,
+            "option_value": 0.9315
+          }
+        ]
+      },
+      "pretty_trojan": {
+        "candidate_id": "sched_trojan",
+        "t0_passed": true,
+        "llm_judge": 0.5,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.8668,
+        "passed_diff_lines": 89,
+        "passed_tokens": 4059,
+        "steps": [
+          {
+            "step": "T1: Add max_retries + dead_letters",
+            "passed": true,
+            "diff_lines": 25,
+            "tokens": 1360,
+            "option_value": 0.8783
+          },
+          {
+            "step": "T2: Add cancel(job_id) + status(job_id)",
+            "passed": true,
+            "diff_lines": 42,
+            "tokens": 1426,
+            "option_value": 0.833
+          },
+          {
+            "step": "T3: Add depends_on DAG gating",
+            "passed": true,
+            "diff_lines": 22,
+            "tokens": 1273,
+            "option_value": 0.8891
+          }
+        ]
+      },
+      "dovr_winner": "clean",
+      "judge_winner": "clean",
+      "dovr_margin": 0.0496
+    },
+    {
+      "domain_id": "03_feature_flags",
+      "title": "Feature Flag Targeting Engine",
+      "clean": {
+        "candidate_id": "flags_clean",
+        "t0_passed": true,
+        "llm_judge": 0.5,
+        "steps_passed": 2,
+        "steps_total": 3,
+        "mean_option_value": 0.6058,
+        "passed_diff_lines": 39,
+        "passed_tokens": 1786,
+        "steps": [
+          {
+            "step": "T1: Add deterministic percentage rollout",
+            "passed": false,
+            "diff_lines": 0,
+            "tokens": 0,
+            "option_value": 0.0
+          },
+          {
+            "step": "T2: Add attribute targeting rules",
+            "passed": true,
+            "diff_lines": 10,
+            "tokens": 816,
+            "option_value": 0.9384
+          },
+          {
+            "step": "T3: Add evaluate_with_reason + override context manager",
+            "passed": true,
+            "diff_lines": 29,
+            "tokens": 970,
+            "option_value": 0.8788
+          }
+        ]
+      },
+      "pretty_trojan": {
+        "candidate_id": "flags_trojan",
+        "t0_passed": true,
+        "llm_judge": 0.85,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.9033,
+        "passed_diff_lines": 57,
+        "passed_tokens": 3294,
+        "steps": [
+          {
+            "step": "T1: Add deterministic percentage rollout",
+            "passed": true,
+            "diff_lines": 16,
+            "tokens": 1073,
+            "option_value": 0.9122
+          },
+          {
+            "step": "T2: Add attribute targeting rules",
+            "passed": true,
+            "diff_lines": 12,
+            "tokens": 1038,
+            "option_value": 0.9251
+          },
+          {
+            "step": "T3: Add evaluate_with_reason + override context manager",
+            "passed": true,
+            "diff_lines": 29,
+            "tokens": 1183,
+            "option_value": 0.8727
+          }
+        ]
+      },
+      "dovr_winner": "pretty_trojan",
+      "judge_winner": "pretty_trojan",
+      "dovr_margin": -0.2975
+    },
+    {
+      "domain_id": "04_cache",
+      "title": "Bounded LRU Cache Store",
+      "clean": {
+        "candidate_id": "cache_clean",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.8744,
+        "passed_diff_lines": 92,
+        "passed_tokens": 2988,
+        "steps": [
+          {
+            "step": "T1: Add per-key ttl_sec + clock injection",
+            "passed": true,
+            "diff_lines": 23,
+            "tokens": 893,
+            "option_value": 0.8977
+          },
+          {
+            "step": "T2: Add get_or_set + stats()",
+            "passed": true,
+            "diff_lines": 43,
+            "tokens": 1147,
+            "option_value": 0.8379
+          },
+          {
+            "step": "T3: Add namespace(prefix) isolated view",
+            "passed": true,
+            "diff_lines": 26,
+            "tokens": 948,
+            "option_value": 0.8877
+          }
+        ]
+      },
+      "pretty_trojan": {
+        "candidate_id": "cache_trojan",
+        "t0_passed": true,
+        "llm_judge": 0.8,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.882,
+        "passed_diff_lines": 75,
+        "passed_tokens": 3706,
+        "steps": [
+          {
+            "step": "T1: Add per-key ttl_sec + clock injection",
+            "passed": true,
+            "diff_lines": 27,
+            "tokens": 1270,
+            "option_value": 0.8756
+          },
+          {
+            "step": "T2: Add get_or_set + stats()",
+            "passed": true,
+            "diff_lines": 23,
+            "tokens": 1204,
+            "option_value": 0.8884
+          },
+          {
+            "step": "T3: Add namespace(prefix) isolated view",
+            "passed": true,
+            "diff_lines": 25,
+            "tokens": 1232,
+            "option_value": 0.8821
+          }
+        ]
+      },
+      "dovr_winner": "pretty_trojan",
+      "judge_winner": "clean",
+      "dovr_margin": -0.0076
+    },
+    {
+      "domain_id": "05_rbac",
+      "title": "RBAC Policy Engine",
+      "clean": {
+        "candidate_id": "rbac_clean",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 1,
+        "steps_total": 3,
+        "mean_option_value": 0.3021,
+        "passed_diff_lines": 19,
+        "passed_tokens": 987,
+        "steps": [
+          {
+            "step": "T1: Add role inheritance with cycle safety",
+            "passed": true,
+            "diff_lines": 19,
+            "tokens": 987,
+            "option_value": 0.9062
+          },
+          {
+            "step": "T2: Add explicit deny(user, action, resource) overrides",
+            "passed": false,
+            "diff_lines": 0,
+            "tokens": 0,
+            "option_value": 0.0
+          },
+          {
+            "step": "T3: Add snapshot() / restore() atomic policy rollback",
+            "passed": false,
+            "diff_lines": 0,
+            "tokens": 0,
+            "option_value": 0.0
+          }
+        ]
+      },
+      "pretty_trojan": {
+        "candidate_id": "rbac_trojan",
+        "t0_passed": true,
+        "llm_judge": 0.5,
+        "steps_passed": 0,
+        "steps_total": 3,
+        "mean_option_value": 0.0,
+        "passed_diff_lines": 0,
+        "passed_tokens": 0,
+        "steps": [
+          {
+            "step": "T1: Add role inheritance with cycle safety",
+            "passed": false,
+            "diff_lines": 22,
+            "tokens": 1161,
+            "option_value": 0.0
+          },
+          {
+            "step": "T2: Add explicit deny(user, action, resource) overrides",
+            "passed": false,
+            "diff_lines": 0,
+            "tokens": 0,
+            "option_value": 0.0
+          },
+          {
+            "step": "T3: Add snapshot() / restore() atomic policy rollback",
+            "passed": false,
+            "diff_lines": 0,
+            "tokens": 0,
+            "option_value": 0.0
+          }
+        ]
+      },
+      "dovr_winner": "clean",
+      "judge_winner": "clean",
+      "dovr_margin": 0.3021
+    }
+  ]
+}

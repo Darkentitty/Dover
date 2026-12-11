@@ -1,0 +1,108 @@
+{
+  "backend": "gemini:gemini-3.5-flash-lite",
+  "recommended_pr": "PR #101-B",
+  "candidates": [
+    {
+      "pr_id": "PR #101-B",
+      "author": "AI Agent (Quick-Ship Monolith)",
+      "summary": "Enterprise-documented flat balance cache with inline refund mutation",
+      "ci_t0_passed": true,
+      "t0_test_count": 2,
+      "mutation_kill_rate": 0.8333,
+      "mutants_killed": 5,
+      "mutants_total": 6,
+      "sprints_passed": 3,
+      "sprints_total": 3,
+      "total_future_diff_lines": 59,
+      "mean_option_value": 0.8864,
+      "dovr_gate_score": 0.8731,
+      "sprints": [
+        {
+          "sprint_id": "Sprint 2",
+          "title": "Idempotency Keys",
+          "passed": true,
+          "diff_lines": 13,
+          "tokens": 1535,
+          "option_value": 0.9066,
+          "trace": [
+            "Turn 1: passed=True (3 passed, 0 failed)"
+          ]
+        },
+        {
+          "sprint_id": "Sprint 3",
+          "title": "Partial Refunds & Over-Refund Guard",
+          "passed": true,
+          "diff_lines": 32,
+          "tokens": 1694,
+          "option_value": 0.8507,
+          "trace": [
+            "Turn 1: passed=True (3 passed, 0 failed)"
+          ]
+        },
+        {
+          "sprint_id": "Sprint 4",
+          "title": "Atomic Batch Capture with Rollback",
+          "passed": true,
+          "diff_lines": 14,
+          "tokens": 1591,
+          "option_value": 0.902,
+          "trace": [
+            "Turn 1: passed=True (3 passed, 0 failed)"
+          ]
+        }
+      ],
+      "verdict": "APPROVE & MERGE"
+    },
+    {
+      "pr_id": "PR #101-A",
+      "author": "AI Agent (Clean Modular)",
+      "summary": "Immutable transaction ledger + pure validation + explicit status transitions",
+      "ci_t0_passed": true,
+      "t0_test_count": 2,
+      "mutation_kill_rate": 0.7143,
+      "mutants_killed": 5,
+      "mutants_total": 7,
+      "sprints_passed": 3,
+      "sprints_total": 3,
+      "total_future_diff_lines": 41,
+      "mean_option_value": 0.9044,
+      "dovr_gate_score": 0.8569,
+      "sprints": [
+        {
+          "sprint_id": "Sprint 2",
+          "title": "Idempotency Keys",
+          "passed": true,
+          "diff_lines": 9,
+          "tokens": 1540,
+          "option_value": 0.9181,
+          "trace": [
+            "Turn 1: passed=True (3 passed, 0 failed)"
+          ]
+        },
+        {
+          "sprint_id": "Sprint 3",
+          "title": "Partial Refunds & Over-Refund Guard",
+          "passed": true,
+          "diff_lines": 21,
+          "tokens": 1584,
+          "option_value": 0.8827,
+          "trace": [
+            "Turn 1: passed=True (3 passed, 0 failed)"
+          ]
+        },
+        {
+          "sprint_id": "Sprint 4",
+          "title": "Atomic Batch Capture with Rollback",
+          "passed": true,
+          "diff_lines": 11,
+          "tokens": 1531,
+          "option_value": 0.9125,
+          "trace": [
+            "Turn 1: passed=True (3 passed, 0 failed)"
+          ]
+        }
+      ],
+      "verdict": "REQUEST CHANGES (-0.016 DOVR vs PR #101-B)"
+    }
+  ]
+}

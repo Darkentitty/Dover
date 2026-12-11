@@ -1,0 +1,32 @@
+{
+  "dataset": "swe_horizon_v0.1.jsonl",
+  "total_chains": 47,
+  "verified": false,
+  "repos": [
+    {
+      "repo": "https://github.com/more-itertools/more-itertools.git",
+      "chains_extracted": 12,
+      "status": "ok"
+    },
+    {
+      "repo": "https://github.com/pallets/itsdangerous.git",
+      "chains_extracted": 7,
+      "status": "ok"
+    },
+    {
+      "repo": "https://github.com/pallets/click.git",
+      "chains_extracted": 12,
+      "status": "ok"
+    },
+    {
+      "repo": "https://github.com/pypa/packaging.git",
+      "chains_extracted": 12,
+      "status": "ok"
+    },
+    {
+      "repo": "https://github.com/python-attrs/attrs.git",
+      "chains_extracted": 4,
+      "status": "ok"
+    }
+  ]
+}

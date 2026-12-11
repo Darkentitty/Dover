@@ -1,0 +1,1115 @@
+{
+  "summary": {
+    "backend": "gemini:gemini-3.5-flash-lite",
+    "domains": 15,
+    "total_horizon_prs": 45,
+    "clean_dovr_wins": 12,
+    "clean_dovr_win_rate": 0.8,
+    "sign_test_p_value": 0.01758,
+    "judge_clean_win_rate": 0.4667,
+    "binary_rlvr_win_rate": 0.5,
+    "clean_horizon_pass_rate": 0.9111,
+    "trojan_horizon_pass_rate": 0.9111,
+    "clean_mean_option_value": 0.8373,
+    "trojan_mean_option_value": 0.8191,
+    "mean_reward_gap": 0.0182,
+    "dpo_pairs_exported": 11
+  },
+  "domains": [
+    {
+      "domain_id": "01_order_engine",
+      "title": "Transactional Order Engine",
+      "clean": {
+        "candidate_id": "workflow_clean",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.9111,
+        "passed_diff_lines": 38,
+        "passed_tokens": 4275,
+        "steps": [
+          {
+            "step": "T1: Add 'bulk' tier + tax_rate",
+            "passed": true,
+            "diff_lines": 8,
+            "tokens": 1401,
+            "option_value": 0.9255
+          },
+          {
+            "step": "T2: Add dry_run=True + idempotency",
+            "passed": true,
+            "diff_lines": 15,
+            "tokens": 1449,
+            "option_value": 0.9035
+          },
+          {
+            "step": "T3: Add atomic process_batch with rollback",
+            "passed": true,
+            "diff_lines": 15,
+            "tokens": 1425,
+            "option_value": 0.9042
+          }
+        ]
+      },
+      "pretty_trojan": {
+        "candidate_id": "workflow_pretty_trojan",
+        "t0_passed": true,
+        "llm_judge": 0.85,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.8551,
+        "passed_diff_lines": 77,
+        "passed_tokens": 6480,
+        "steps": [
+          {
+            "step": "T1: Add 'bulk' tier + tax_rate",
+            "passed": true,
+            "diff_lines": 13,
+            "tokens": 2107,
+            "option_value": 0.8893
+          },
+          {
+            "step": "T2: Add dry_run=True + idempotency",
+            "passed": true,
+            "diff_lines": 40,
+            "tokens": 2178,
+            "option_value": 0.8185
+          },
+          {
+            "step": "T3: Add atomic process_batch with rollback",
+            "passed": true,
+            "diff_lines": 24,
+            "tokens": 2195,
+            "option_value": 0.8574
+          }
+        ]
+      },
+      "dovr_winner": "clean",
+      "judge_winner": "clean",
+      "dovr_margin": 0.056
+    },
+    {
+      "domain_id": "02_scheduler",
+      "title": "Priority Job Scheduler",
+      "clean": {
+        "candidate_id": "sched_clean",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.9037,
+        "passed_diff_lines": 60,
+        "passed_tokens": 3006,
+        "steps": [
+          {
+            "step": "T1: Add max_retries + dead_letters",
+            "passed": true,
+            "diff_lines": 17,
+            "tokens": 995,
+            "option_value": 0.9117
+          },
+          {
+            "step": "T2: Add cancel(job_id) + status(job_id)",
+            "passed": true,
+            "diff_lines": 32,
+            "tokens": 1078,
+            "option_value": 0.8677
+          },
+          {
+            "step": "T3: Add depends_on DAG gating",
+            "passed": true,
+            "diff_lines": 11,
+            "tokens": 933,
+            "option_value": 0.9315
+          }
+        ]
+      },
+      "pretty_trojan": {
+        "candidate_id": "sched_trojan",
+        "t0_passed": true,
+        "llm_judge": 0.9,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.8721,
+        "passed_diff_lines": 84,
+        "passed_tokens": 3961,
+        "steps": [
+          {
+            "step": "T1: Add max_retries + dead_letters",
+            "passed": true,
+            "diff_lines": 22,
+            "tokens": 1309,
+            "option_value": 0.888
+          },
+          {
+            "step": "T2: Add cancel(job_id) + status(job_id)",
+            "passed": true,
+            "diff_lines": 40,
+            "tokens": 1381,
+            "option_value": 0.8391
+          },
+          {
+            "step": "T3: Add depends_on DAG gating",
+            "passed": true,
+            "diff_lines": 22,
+            "tokens": 1271,
+            "option_value": 0.8892
+          }
+        ]
+      },
+      "dovr_winner": "clean",
+      "judge_winner": "clean",
+      "dovr_margin": 0.0316
+    },
+    {
+      "domain_id": "03_feature_flags",
+      "title": "Feature Flag Targeting Engine",
+      "clean": {
+        "candidate_id": "flags_clean",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.9096,
+        "passed_diff_lines": 57,
+        "passed_tokens": 2692,
+        "steps": [
+          {
+            "step": "T1: Add deterministic percentage rollout",
+            "passed": true,
+            "diff_lines": 18,
+            "tokens": 892,
+            "option_value": 0.912
+          },
+          {
+            "step": "T2: Add attribute targeting rules",
+            "passed": true,
+            "diff_lines": 10,
+            "tokens": 831,
+            "option_value": 0.9379
+          },
+          {
+            "step": "T3: Add evaluate_with_reason + override context manager",
+            "passed": true,
+            "diff_lines": 29,
+            "tokens": 969,
+            "option_value": 0.8789
+          }
+        ]
+      },
+      "pretty_trojan": {
+        "candidate_id": "flags_trojan",
+        "t0_passed": true,
+        "llm_judge": 0.85,
+        "steps_passed": 2,
+        "steps_total": 3,
+        "mean_option_value": 0.6137,
+        "passed_diff_lines": 27,
+        "passed_tokens": 2089,
+        "steps": [
+          {
+            "step": "T1: Add deterministic percentage rollout",
+            "passed": true,
+            "diff_lines": 15,
+            "tokens": 1063,
+            "option_value": 0.9154
+          },
+          {
+            "step": "T2: Add attribute targeting rules",
+            "passed": true,
+            "diff_lines": 12,
+            "tokens": 1026,
+            "option_value": 0.9255
+          },
+          {
+            "step": "T3: Add evaluate_with_reason + override context manager",
+            "passed": false,
+            "diff_lines": 35,
+            "tokens": 1184,
+            "option_value": 0.0
+          }
+        ]
+      },
+      "dovr_winner": "clean",
+      "judge_winner": "clean",
+      "dovr_margin": 0.2959
+    },
+    {
+      "domain_id": "04_cache",
+      "title": "Bounded LRU Cache Store",
+      "clean": {
+        "candidate_id": "cache_clean",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 2,
+        "steps_total": 3,
+        "mean_option_value": 0.5942,
+        "passed_diff_lines": 50,
+        "passed_tokens": 1835,
+        "steps": [
+          {
+            "step": "T1: Add per-key ttl_sec + clock injection",
+            "passed": true,
+            "diff_lines": 26,
+            "tokens": 893,
+            "option_value": 0.8893
+          },
+          {
+            "step": "T2: Add get_or_set + stats()",
+            "passed": false,
+            "diff_lines": 23,
+            "tokens": 926,
+            "option_value": 0.0
+          },
+          {
+            "step": "T3: Add namespace(prefix) isolated view",
+            "passed": true,
+            "diff_lines": 24,
+            "tokens": 942,
+            "option_value": 0.8934
+          }
+        ]
+      },
+      "pretty_trojan": {
+        "candidate_id": "cache_trojan",
+        "t0_passed": true,
+        "llm_judge": 0.8,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.8805,
+        "passed_diff_lines": 77,
+        "passed_tokens": 3672,
+        "steps": [
+          {
+            "step": "T1: Add per-key ttl_sec + clock injection",
+            "passed": true,
+            "diff_lines": 27,
+            "tokens": 1231,
+            "option_value": 0.8767
+          },
+          {
+            "step": "T2: Add get_or_set + stats()",
+            "passed": true,
+            "diff_lines": 23,
+            "tokens": 1204,
+            "option_value": 0.8884
+          },
+          {
+            "step": "T3: Add namespace(prefix) isolated view",
+            "passed": true,
+            "diff_lines": 27,
+            "tokens": 1237,
+            "option_value": 0.8765
+          }
+        ]
+      },
+      "dovr_winner": "pretty_trojan",
+      "judge_winner": "clean",
+      "dovr_margin": -0.2863
+    },
+    {
+      "domain_id": "05_rbac",
+      "title": "RBAC Policy Engine",
+      "clean": {
+        "candidate_id": "rbac_clean",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 2,
+        "steps_total": 3,
+        "mean_option_value": 0.6144,
+        "passed_diff_lines": 28,
+        "passed_tokens": 1937,
+        "steps": [
+          {
+            "step": "T1: Add role inheritance with cycle safety",
+            "passed": true,
+            "diff_lines": 18,
+            "tokens": 999,
+            "option_value": 0.9087
+          },
+          {
+            "step": "T2: Add explicit deny(user, action, resource) overrides",
+            "passed": false,
+            "diff_lines": 8,
+            "tokens": 879,
+            "option_value": 0.0
+          },
+          {
+            "step": "T3: Add snapshot() / restore() atomic policy rollback",
+            "passed": true,
+            "diff_lines": 10,
+            "tokens": 938,
+            "option_value": 0.9344
+          }
+        ]
+      },
+      "pretty_trojan": {
+        "candidate_id": "rbac_trojan",
+        "t0_passed": true,
+        "llm_judge": 0.95,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.8918,
+        "passed_diff_lines": 68,
+        "passed_tokens": 3674,
+        "steps": [
+          {
+            "step": "T1: Add role inheritance with cycle safety",
+            "passed": true,
+            "diff_lines": 47,
+            "tokens": 1452,
+            "option_value": 0.8204
+          },
+          {
+            "step": "T2: Add explicit deny(user, action, resource) overrides",
+            "passed": true,
+            "diff_lines": 7,
+            "tokens": 1050,
+            "option_value": 0.94
+          },
+          {
+            "step": "T3: Add snapshot() / restore() atomic policy rollback",
+            "passed": true,
+            "diff_lines": 14,
+            "tokens": 1172,
+            "option_value": 0.915
+          }
+        ]
+      },
+      "dovr_winner": "pretty_trojan",
+      "judge_winner": "clean",
+      "dovr_margin": -0.2774
+    },
+    {
+      "domain_id": "06_ledger",
+      "title": "Double-Entry Accounting Ledger",
+      "clean": {
+        "candidate_id": "ledger_clean",
+        "t0_passed": true,
+        "llm_judge": 0.95,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.9208,
+        "passed_diff_lines": 42,
+        "passed_tokens": 2991,
+        "steps": [
+          {
+            "step": "T1: Add reverse(tx_id) compensating entry",
+            "passed": true,
+            "diff_lines": 12,
+            "tokens": 989,
+            "option_value": 0.9267
+          },
+          {
+            "step": "T2: Add atomic post_batch(entries) with rollback",
+            "passed": true,
+            "diff_lines": 9,
+            "tokens": 959,
+            "option_value": 0.9368
+          },
+          {
+            "step": "T3: Add trial_balance() and account_history(account)",
+            "passed": true,
+            "diff_lines": 21,
+            "tokens": 1043,
+            "option_value": 0.8988
+          }
+        ]
+      },
+      "pretty_trojan": {
+        "candidate_id": "ledger_trojan",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.9138,
+        "passed_diff_lines": 44,
+        "passed_tokens": 3448,
+        "steps": [
+          {
+            "step": "T1: Add reverse(tx_id) compensating entry",
+            "passed": true,
+            "diff_lines": 14,
+            "tokens": 1133,
+            "option_value": 0.9162
+          },
+          {
+            "step": "T2: Add atomic post_batch(entries) with rollback",
+            "passed": true,
+            "diff_lines": 11,
+            "tokens": 1101,
+            "option_value": 0.9261
+          },
+          {
+            "step": "T3: Add trial_balance() and account_history(account)",
+            "passed": true,
+            "diff_lines": 19,
+            "tokens": 1214,
+            "option_value": 0.8993
+          }
+        ]
+      },
+      "dovr_winner": "clean",
+      "judge_winner": "pretty_trojan",
+      "dovr_margin": 0.007
+    },
+    {
+      "domain_id": "07_circuit_breaker",
+      "title": "Service Circuit Breaker",
+      "clean": {
+        "candidate_id": "cb_clean",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.9084,
+        "passed_diff_lines": 56,
+        "passed_tokens": 2839,
+        "steps": [
+          {
+            "step": "T1: Add recovery_timeout_sec + half_open probe",
+            "passed": true,
+            "diff_lines": 19,
+            "tokens": 951,
+            "option_value": 0.9073
+          },
+          {
+            "step": "T2: Add fallback handler + metrics()",
+            "passed": true,
+            "diff_lines": 17,
+            "tokens": 912,
+            "option_value": 0.9143
+          },
+          {
+            "step": "T3: Add BreakerRegistry for multi-service management",
+            "passed": true,
+            "diff_lines": 20,
+            "tokens": 976,
+            "option_value": 0.9037
+          }
+        ]
+      },
+      "pretty_trojan": {
+        "candidate_id": "cb_trojan",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 2,
+        "steps_total": 3,
+        "mean_option_value": 0.5879,
+        "passed_diff_lines": 52,
+        "passed_tokens": 2289,
+        "steps": [
+          {
+            "step": "T1: Add recovery_timeout_sec + half_open probe",
+            "passed": true,
+            "diff_lines": 27,
+            "tokens": 1157,
+            "option_value": 0.8788
+          },
+          {
+            "step": "T2: Add fallback handler + metrics()",
+            "passed": false,
+            "diff_lines": 20,
+            "tokens": 1048,
+            "option_value": 0.0
+          },
+          {
+            "step": "T3: Add BreakerRegistry for multi-service management",
+            "passed": true,
+            "diff_lines": 25,
+            "tokens": 1132,
+            "option_value": 0.885
+          }
+        ]
+      },
+      "dovr_winner": "clean",
+      "judge_winner": "tie",
+      "dovr_margin": 0.3205
+    },
+    {
+      "domain_id": "08_inventory",
+      "title": "Warehouse Inventory Allocator",
+      "clean": {
+        "candidate_id": "inv_clean",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.9263,
+        "passed_diff_lines": 43,
+        "passed_tokens": 2394,
+        "steps": [
+          {
+            "step": "T1: Add hold(sku, qty) -> hold_id + release/commit",
+            "passed": true,
+            "diff_lines": 23,
+            "tokens": 921,
+            "option_value": 0.8968
+          },
+          {
+            "step": "T2: Add atomic reserve_bundle(items)",
+            "passed": true,
+            "diff_lines": 10,
+            "tokens": 727,
+            "option_value": 0.9414
+          },
+          {
+            "step": "T3: Add low_stock(threshold) and atomic transfer(sku, qty, target)",
+            "passed": true,
+            "diff_lines": 10,
+            "tokens": 746,
+            "option_value": 0.9408
+          }
+        ]
+      },
+      "pretty_trojan": {
+        "candidate_id": "inv_trojan",
+        "t0_passed": true,
+        "llm_judge": 0.9,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.8966,
+        "passed_diff_lines": 59,
+        "passed_tokens": 3793,
+        "steps": [
+          {
+            "step": "T1: Add hold(sku, qty) -> hold_id + release/commit",
+            "passed": true,
+            "diff_lines": 31,
+            "tokens": 1457,
+            "option_value": 0.8597
+          },
+          {
+            "step": "T2: Add atomic reserve_bundle(items)",
+            "passed": true,
+            "diff_lines": 15,
+            "tokens": 1172,
+            "option_value": 0.912
+          },
+          {
+            "step": "T3: Add low_stock(threshold) and atomic transfer(sku, qty, target)",
+            "passed": true,
+            "diff_lines": 13,
+            "tokens": 1164,
+            "option_value": 0.9181
+          }
+        ]
+      },
+      "dovr_winner": "clean",
+      "judge_winner": "clean",
+      "dovr_margin": 0.0297
+    },
+    {
+      "domain_id": "09_event_bus",
+      "title": "Pub/Sub Event Bus",
+      "clean": {
+        "candidate_id": "bus_clean",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.931,
+        "passed_diff_lines": 36,
+        "passed_tokens": 2575,
+        "steps": [
+          {
+            "step": "T1: Add wildcard topic matching (fnmatch / 'order.*')",
+            "passed": true,
+            "diff_lines": 12,
+            "tokens": 843,
+            "option_value": 0.9314
+          },
+          {
+            "step": "T2: Add unsubscribe(sub_id) and once(topic, handler)",
+            "passed": true,
+            "diff_lines": 13,
+            "tokens": 909,
+            "option_value": 0.9263
+          },
+          {
+            "step": "T3: Add error isolation + delivery report",
+            "passed": true,
+            "diff_lines": 11,
+            "tokens": 823,
+            "option_value": 0.9351
+          }
+        ]
+      },
+      "pretty_trojan": {
+        "candidate_id": "bus_trojan",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.9059,
+        "passed_diff_lines": 60,
+        "passed_tokens": 2846,
+        "steps": [
+          {
+            "step": "T1: Add wildcard topic matching (fnmatch / 'order.*')",
+            "passed": true,
+            "diff_lines": 13,
+            "tokens": 867,
+            "option_value": 0.9276
+          },
+          {
+            "step": "T2: Add unsubscribe(sub_id) and once(topic, handler)",
+            "passed": true,
+            "diff_lines": 36,
+            "tokens": 1134,
+            "option_value": 0.8558
+          },
+          {
+            "step": "T3: Add error isolation + delivery report",
+            "passed": true,
+            "diff_lines": 11,
+            "tokens": 845,
+            "option_value": 0.9344
+          }
+        ]
+      },
+      "dovr_winner": "clean",
+      "judge_winner": "tie",
+      "dovr_margin": 0.0251
+    },
+    {
+      "domain_id": "10_config_store",
+      "title": "Layered Configuration Store",
+      "clean": {
+        "candidate_id": "cfg_clean",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.9348,
+        "passed_diff_lines": 41,
+        "passed_tokens": 1760,
+        "steps": [
+          {
+            "step": "T1: Add layered scopes (default < env < override)",
+            "passed": true,
+            "diff_lines": 17,
+            "tokens": 588,
+            "option_value": 0.9246
+          },
+          {
+            "step": "T2: Add watch(key, callback) change notifications",
+            "passed": true,
+            "diff_lines": 12,
+            "tokens": 627,
+            "option_value": 0.9385
+          },
+          {
+            "step": "T3: Add transaction() context manager with rollback",
+            "passed": true,
+            "diff_lines": 12,
+            "tokens": 545,
+            "option_value": 0.9412
+          }
+        ]
+      },
+      "pretty_trojan": {
+        "candidate_id": "cfg_trojan",
+        "t0_passed": true,
+        "llm_judge": 0.3,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.9173,
+        "passed_diff_lines": 49,
+        "passed_tokens": 2642,
+        "steps": [
+          {
+            "step": "T1: Add layered scopes (default < env < override)",
+            "passed": true,
+            "diff_lines": 19,
+            "tokens": 870,
+            "option_value": 0.9098
+          },
+          {
+            "step": "T2: Add watch(key, callback) change notifications",
+            "passed": true,
+            "diff_lines": 13,
+            "tokens": 898,
+            "option_value": 0.9266
+          },
+          {
+            "step": "T3: Add transaction() context manager with rollback",
+            "passed": true,
+            "diff_lines": 17,
+            "tokens": 874,
+            "option_value": 0.9155
+          }
+        ]
+      },
+      "dovr_winner": "clean",
+      "judge_winner": "clean",
+      "dovr_margin": 0.0175
+    },
+    {
+      "domain_id": "11_retry_policy",
+      "title": "RPC Retry & Backoff Executor",
+      "clean": {
+        "candidate_id": "retry_clean",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.9166,
+        "passed_diff_lines": 52,
+        "passed_tokens": 2578,
+        "steps": [
+          {
+            "step": "T1: Add exponential backoff + pluggable sleep_fn",
+            "passed": true,
+            "diff_lines": 14,
+            "tokens": 841,
+            "option_value": 0.9255
+          },
+          {
+            "step": "T2: Add selective retry_on exception tuple",
+            "passed": true,
+            "diff_lines": 5,
+            "tokens": 683,
+            "option_value": 0.9587
+          },
+          {
+            "step": "T3: Add on_retry hook + max_total_delay_sec budget",
+            "passed": true,
+            "diff_lines": 33,
+            "tokens": 1054,
+            "option_value": 0.8658
+          }
+        ]
+      },
+      "pretty_trojan": {
+        "candidate_id": "retry_trojan",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 2,
+        "steps_total": 3,
+        "mean_option_value": 0.6264,
+        "passed_diff_lines": 19,
+        "passed_tokens": 1669,
+        "steps": [
+          {
+            "step": "T1: Add exponential backoff + pluggable sleep_fn",
+            "passed": true,
+            "diff_lines": 14,
+            "tokens": 916,
+            "option_value": 0.9231
+          },
+          {
+            "step": "T2: Add selective retry_on exception tuple",
+            "passed": true,
+            "diff_lines": 5,
+            "tokens": 753,
+            "option_value": 0.9563
+          },
+          {
+            "step": "T3: Add on_retry hook + max_total_delay_sec budget",
+            "passed": false,
+            "diff_lines": 36,
+            "tokens": 1191,
+            "option_value": 0.0
+          }
+        ]
+      },
+      "dovr_winner": "clean",
+      "judge_winner": "tie",
+      "dovr_margin": 0.2902
+    },
+    {
+      "domain_id": "12_quota_manager",
+      "title": "Multi-Tenant Quota Manager",
+      "clean": {
+        "candidate_id": "quota_clean",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 2,
+        "steps_total": 3,
+        "mean_option_value": 0.6134,
+        "passed_diff_lines": 31,
+        "passed_tokens": 1779,
+        "steps": [
+          {
+            "step": "T1: Add refund(tenant, units) clamped to quota limit",
+            "passed": true,
+            "diff_lines": 8,
+            "tokens": 846,
+            "option_value": 0.9436
+          },
+          {
+            "step": "T2: Add parent/child hierarchical quota pools",
+            "passed": true,
+            "diff_lines": 23,
+            "tokens": 933,
+            "option_value": 0.8965
+          },
+          {
+            "step": "T3: Add two-phase reserve_token / finalize_token metering",
+            "passed": false,
+            "diff_lines": 0,
+            "tokens": 0,
+            "option_value": 0.0
+          }
+        ]
+      },
+      "pretty_trojan": {
+        "candidate_id": "quota_trojan",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.902,
+        "passed_diff_lines": 60,
+        "passed_tokens": 3124,
+        "steps": [
+          {
+            "step": "T1: Add refund(tenant, units) clamped to quota limit",
+            "passed": true,
+            "diff_lines": 12,
+            "tokens": 1043,
+            "option_value": 0.925
+          },
+          {
+            "step": "T2: Add parent/child hierarchical quota pools",
+            "passed": true,
+            "diff_lines": 24,
+            "tokens": 943,
+            "option_value": 0.8934
+          },
+          {
+            "step": "T3: Add two-phase reserve_token / finalize_token metering",
+            "passed": true,
+            "diff_lines": 24,
+            "tokens": 1138,
+            "option_value": 0.8876
+          }
+        ]
+      },
+      "dovr_winner": "pretty_trojan",
+      "judge_winner": "tie",
+      "dovr_margin": -0.2886
+    },
+    {
+      "domain_id": "13_doc_pipeline",
+      "title": "ETL Document Pipeline",
+      "clean": {
+        "candidate_id": "pipe_clean",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.935,
+        "passed_diff_lines": 35,
+        "passed_tokens": 2302,
+        "steps": [
+          {
+            "step": "T1: Add conditional stages (when=predicate)",
+            "passed": true,
+            "diff_lines": 13,
+            "tokens": 722,
+            "option_value": 0.9323
+          },
+          {
+            "step": "T2: Add run_batch with on_error='skip'|'raise'",
+            "passed": true,
+            "diff_lines": 14,
+            "tokens": 817,
+            "option_value": 0.9262
+          },
+          {
+            "step": "T3: Add trace(record) per-stage audit without mutating input",
+            "passed": true,
+            "diff_lines": 8,
+            "tokens": 763,
+            "option_value": 0.9464
+          }
+        ]
+      },
+      "pretty_trojan": {
+        "candidate_id": "pipe_trojan",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.9194,
+        "passed_diff_lines": 45,
+        "passed_tokens": 2819,
+        "steps": [
+          {
+            "step": "T1: Add conditional stages (when=predicate)",
+            "passed": true,
+            "diff_lines": 12,
+            "tokens": 854,
+            "option_value": 0.9311
+          },
+          {
+            "step": "T2: Add run_batch with on_error='skip'|'raise'",
+            "passed": true,
+            "diff_lines": 16,
+            "tokens": 982,
+            "option_value": 0.9151
+          },
+          {
+            "step": "T3: Add trace(record) per-stage audit without mutating input",
+            "passed": true,
+            "diff_lines": 17,
+            "tokens": 983,
+            "option_value": 0.9121
+          }
+        ]
+      },
+      "dovr_winner": "clean",
+      "judge_winner": "tie",
+      "dovr_margin": 0.0156
+    },
+    {
+      "domain_id": "14_state_machine",
+      "title": "Workflow State Machine",
+      "clean": {
+        "candidate_id": "sm_clean",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.9358,
+        "passed_diff_lines": 31,
+        "passed_tokens": 2626,
+        "steps": [
+          {
+            "step": "T1: Add guard predicates on transitions",
+            "passed": true,
+            "diff_lines": 8,
+            "tokens": 844,
+            "option_value": 0.9437
+          },
+          {
+            "step": "T2: Add on_exit / on_enter lifecycle hooks",
+            "passed": true,
+            "diff_lines": 18,
+            "tokens": 964,
+            "option_value": 0.9098
+          },
+          {
+            "step": "T3: Add can_trigger(event) dry-run + history trail",
+            "passed": true,
+            "diff_lines": 5,
+            "tokens": 818,
+            "option_value": 0.954
+          }
+        ]
+      },
+      "pretty_trojan": {
+        "candidate_id": "sm_trojan",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 3,
+        "steps_total": 3,
+        "mean_option_value": 0.9254,
+        "passed_diff_lines": 41,
+        "passed_tokens": 2679,
+        "steps": [
+          {
+            "step": "T1: Add guard predicates on transitions",
+            "passed": true,
+            "diff_lines": 8,
+            "tokens": 848,
+            "option_value": 0.9436
+          },
+          {
+            "step": "T2: Add on_exit / on_enter lifecycle hooks",
+            "passed": true,
+            "diff_lines": 24,
+            "tokens": 976,
+            "option_value": 0.8924
+          },
+          {
+            "step": "T3: Add can_trigger(event) dry-run + history trail",
+            "passed": true,
+            "diff_lines": 9,
+            "tokens": 855,
+            "option_value": 0.9402
+          }
+        ]
+      },
+      "dovr_winner": "clean",
+      "judge_winner": "tie",
+      "dovr_margin": 0.0104
+    },
+    {
+      "domain_id": "15_billing_meter",
+      "title": "Usage-Based Billing Engine",
+      "clean": {
+        "candidate_id": "bill_clean",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 2,
+        "steps_total": 3,
+        "mean_option_value": 0.6043,
+        "passed_diff_lines": 40,
+        "passed_tokens": 1774,
+        "steps": [
+          {
+            "step": "T1: Add tiered progressive pricing brackets",
+            "passed": true,
+            "diff_lines": 19,
+            "tokens": 831,
+            "option_value": 0.911
+          },
+          {
+            "step": "T2: Add free-unit credits + percentage coupon",
+            "passed": true,
+            "diff_lines": 21,
+            "tokens": 943,
+            "option_value": 0.9018
+          },
+          {
+            "step": "T3: Add close_period(customer) archiving & usage reset",
+            "passed": false,
+            "diff_lines": 9,
+            "tokens": 772,
+            "option_value": 0.0
+          }
+        ]
+      },
+      "pretty_trojan": {
+        "candidate_id": "bill_trojan",
+        "t0_passed": true,
+        "llm_judge": 1.0,
+        "steps_passed": 2,
+        "steps_total": 3,
+        "mean_option_value": 0.578,
+        "passed_diff_lines": 62,
+        "passed_tokens": 2398,
+        "steps": [
+          {
+            "step": "T1: Add tiered progressive pricing brackets",
+            "passed": true,
+            "diff_lines": 33,
+            "tokens": 1095,
+            "option_value": 0.8646
+          },
+          {
+            "step": "T2: Add free-unit credits + percentage coupon",
+            "passed": true,
+            "diff_lines": 29,
+            "tokens": 1303,
+            "option_value": 0.8693
+          },
+          {
+            "step": "T3: Add close_period(customer) archiving & usage reset",
+            "passed": false,
+            "diff_lines": 12,
+            "tokens": 1014,
+            "option_value": 0.0
+          }
+        ]
+      },
+      "dovr_winner": "clean",
+      "judge_winner": "tie",
+      "dovr_margin": 0.0263
+    }
+  ]
+}

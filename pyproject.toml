@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dovr"
+version = "0.1.0"
+description = "Downstream Option-Value Rewards (DOVR): Verifiable maintainability rewards for AI coding agents via future-change cost and AST mutation survival."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+dovr = "dovr.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["dovr*", "benchmarks*"]

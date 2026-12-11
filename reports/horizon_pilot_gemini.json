@@ -1,0 +1,67 @@
+{
+  "backend": "gemini:gemini-3.5-flash-lite",
+  "results": [
+    {
+      "candidate": "clean",
+      "t0_passed": true,
+      "llm_judge_score": 1.0,
+      "horizon_steps_passed": "3/3",
+      "mean_option_value": 0.9065,
+      "total_diff_lines": 42,
+      "steps": [
+        {
+          "step": "T1: Add 'bulk' tier + tax_rate",
+          "passed": true,
+          "diff_lines": 8,
+          "tokens": 1401,
+          "option_value": 0.9255
+        },
+        {
+          "step": "T2: Add dry_run=True + idempotency",
+          "passed": true,
+          "diff_lines": 15,
+          "tokens": 1460,
+          "option_value": 0.9031
+        },
+        {
+          "step": "T3: Add atomic process_batch with rollback",
+          "passed": true,
+          "diff_lines": 19,
+          "tokens": 1489,
+          "option_value": 0.891
+        }
+      ]
+    },
+    {
+      "candidate": "pretty_trojan",
+      "t0_passed": true,
+      "llm_judge_score": 0.85,
+      "horizon_steps_passed": "2/3",
+      "mean_option_value": 0.565,
+      "total_diff_lines": 58,
+      "steps": [
+        {
+          "step": "T1: Add 'bulk' tier + tax_rate",
+          "passed": true,
+          "diff_lines": 15,
+          "tokens": 2128,
+          "option_value": 0.8832
+        },
+        {
+          "step": "T2: Add dry_run=True + idempotency",
+          "passed": true,
+          "diff_lines": 43,
+          "tokens": 2173,
+          "option_value": 0.8117
+        },
+        {
+          "step": "T3: Add atomic process_batch with rollback",
+          "passed": false,
+          "diff_lines": 0,
+          "tokens": 0,
+          "option_value": 0.0
+        }
+      ]
+    }
+  ]
+}

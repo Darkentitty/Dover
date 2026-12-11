@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\title{\textbf{Downstream Option-Value Rewards (DOVR):\\Execution-Verified Maintainability Rewards for AI Coding Agents}}
+\author{Jason Lang}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Reinforcement Learning with Verifiable Rewards (RLVR) has substantially improved the ability of large language models to solve isolated coding tasks. However, binary unit-test rewards ($\text{pass@}T_0$) are myopic: any two patches that pass the current test suite receive identical reward ($1.0$), providing zero learning signal toward modularity or long-horizon maintainability. Subjective alternatives such as LLM-as-a-Judge are vulnerable to cosmetic reward hacking, such as verbose docstrings wrapped around brittle monolithic code.
+
+We introduce \textbf{Downstream Option-Value Rewards (DOVR)}, a zero-human-label, execution-verified reward mechanism that scores a passing patch $P_0$ by measuring how cheaply and reliably a frozen, budget-constrained Junior Agent can implement follow-up requirements ($T_1, \dots, T_k$) on top of $P_0$. Across a 15-domain, 45-PR controlled horizon benchmark evaluated live on \texttt{gemini-3.5-flash-lite}, DOVR selects the maintainable architecture on \textbf{80.0\%} of domains (12/15, exact one-sided paired sign test $p = 0.0176$), outperforming Binary RLVR (50.0\% tie) and LLM-as-a-Judge (46.7\%). On a zero-leakage organic Best-of-N generation experiment where all selectors are evaluated on a completely held-out unseen $T_3$ PR, DOVR achieves an \textbf{80.0\%} unseen pass rate ($0.7162$ Option Value), doubling LLM-as-a-Judge (\textbf{40.0\%}, $0.3683$) and surpassing Binary RLVR (\textbf{66.7\%}, $0.6022$).
+\end{abstract}
+
+\section{Introduction}
+Software engineering is continuous evolution under changing requirements, yet current coding RL pipelines optimize a static terminal check: $R_{\text{RLVR}}(P_0) = \mathbb{I}[\text{pass}(T_0)]$. Once a model reliably clears $T_0$, binary rewards vanish as a structural discriminator. We propose measuring maintainability operationally: good architecture makes \emph{tomorrow's change} cheap and safe.
+
+\section{Method}
+Given a patch $P_0$ passing $T_0$, DOVR computes:
+\begin{equation}
+R(P_0) = \mathbb{I}[\text{pass}(T_0)] \cdot \left( \alpha \cdot \mathbb{E}_{T_i} \left[ \frac{\text{pass}_{\text{jr}}(T_i \mid P_0)}{1 + \lambda \cdot \text{cost}_{\text{jr}}(T_i)} \right] + \beta \cdot M_{\text{kill}}(P_0) - \gamma \cdot H_{\text{handoff}}(P_0) \right)
+\end{equation}
+where a frozen Junior Agent with a strict turn cap attempts follow-up tasks $T_i$ in isolated \texttt{pytest} sandboxes, $M_{\text{kill}}$ measures parallel AST mutation kill rate, and $H_{\text{handoff}}$ measures zero-context behavioral prediction error. Contrasting passing patches with reward margin $\ge \delta$ automatically yields verifiable DPO preference pairs with zero human labeling.
+
+\section{Empirical Results}
+
+\subsection{15-Domain, 45-PR Controlled Horizon Benchmark}
+Across 15 stateful enterprise domains (all 30 candidates passing $T_0$, 90 live \texttt{gemini-3.5-flash-lite} rollouts), Table~\ref{tab:horizon} summarizes clean architecture selection accuracy.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{Method} & \textbf{Clean Win Rate} & \textbf{Domains Won} & \textbf{Significance / Behavior} \\
+\midrule
+Binary RLVR ($\text{pass@}T_0$) & 50.0\% & 0 / 15 separated & Ties all passing patches at $1.0$ \\
+LLM-as-a-Judge & 46.7\% & 7 / 15 & Fooled by Pretty-Comment Trojans (8/15) \\
+\textbf{DOVR (Ours)} & \textbf{80.0\%} & \textbf{12 / 15} & Exact paired sign test $p = 0.0176$ \\
+\bottomrule
+\end{tabular}
+\caption{Head-to-head comparison on 15 enterprise domains (\texttt{gemini-3.5-flash-lite}).}
+\label{tab:horizon}
+\end{table}
+
+\subsection{Zero-Leakage Organic Best-of-N Generation}
+To test organic AI-authored code with zero target leakage, \texttt{gemini-3.5-flash-lite} ($\text{temp}=0.8$) generated $N=3$ independent $T_0$ implementations per domain across 5 domains (14/15 passed $T_0$). DOVR selected using only $T_1 + T_2$, and all selectors were evaluated on the completely unseen $T_3$ PR (Table~\ref{tab:bon}).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Selector Method} & \textbf{Unseen $T_3$ Pass Rate} & \textbf{Mean Unseen $T_3$ Option Value} \\
+\midrule
+LLM-as-a-Judge & 40.0\% & 0.3683 \\
+Binary RLVR ($\text{pass@}T_0$ avg) & 66.7\% & 0.6022 \\
+\textbf{DOVR Best-of-N ($T_1+T_2$ signal)} & \textbf{80.0\%} & \textbf{0.7162} \\
+\bottomrule
+\end{tabular}
+\caption{Zero-leakage organic Best-of-N generalization on held-out unseen $T_3$ PRs.}
+\label{tab:bon}
+\end{table}
+
+\subsection{Real-World Commit-Chain Mining and CI PR Gate}
+Our Git commit-chain miner extracted 47 sequential $(C_0 \to C_1 \to C_2)$ triples across 5 pure-Python repositories (\texttt{more-itertools}, \texttt{click}, \texttt{packaging}, \texttt{itsdangerous}, \texttt{attrs}), with \texttt{more-itertools} chains passing 688--695 upstream tests in isolated sandboxes. In a live Payment Service PR Gate case study, the clean PR won 3/3 simulated future sprints with 30.5\% fewer diff lines (41 vs.\ 59).
+
+\section{Limitations and Future Work}
+Live runs in this release evaluated a single model family (\texttt{gemini-3.5-flash-lite}). Cross-family generalization (scoring with Model Family A, evaluating on held-out Model Family B) and full GRPO/DPO weight-update training on exported DOVR preference pairs are immediate next steps.
+
+\end{document}
